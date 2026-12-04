@@ -1,0 +1,49 @@
+_config:
+  $desc: Browser service.
+  remote: Connect to a remote browser.
+  endpoint: The remote browser's HTTP or WebSocket endpoint.
+  headers: Remote connection headers for authentication; these do not affect page requests.
+  executablePath: Chrome/Chromium executable path. Discover automatically when empty or unavailable.
+  headless: Use headless mode.
+  args: Browser launch arguments. Browser security defaults are preserved; add --no-sandbox manually only when required by your container.
+  enablePuppeteer: Enable the browser service.
+  enableCanvas: Enable the Canvas service.
+  registerHtmlComponent: Register the HTML message component.
+  enableRestartCommand: Register the administrator-only puppeteer.restart command.
+  immediateClose: Close the connection after the last page and browser context are released; start again on the next request.
+  enableReconnect: Reconnect on the next call after the browser disconnects.
+  reconnectInterval: Connection retry interval in milliseconds.
+  maxReconnectRetries: Maximum attempts per startup or reconnection.
+  enableKeepAlive: Periodically check browser health and recover the connection; inactive in immediate-close mode.
+  keepAliveInterval: Health check interval in milliseconds.
+  defaultTimeout: Page operation timeout in milliseconds; 0 disables the timeout.
+  defaultViewport:
+    $desc: Default viewport.
+    width: Width in pixels.
+    height: Height in pixels.
+    deviceScaleFactor: Device scale factor.
+  ignoreHTTPSErrors: Ignore HTTPS certificate errors. Disabled by default.
+  enableTempUserDataDir: Use a persistent local browser profile.
+  TempUserDataDir: Persistent profile path; defaults to .chatluna-puppeteer-userDataDir inside the system temporary directory.
+  enableFont: Inject a default font from the glyph service.
+  fontName: The glyph font name.
+  fontInjectMode: smart injects only when the page has no font specified; force overrides page fonts.
+  render:
+    $desc: Default rendering settings.
+    type: Image format.
+    quality: JPEG/WebP quality (0–100); ignored for PNG.
+tools:
+  puppeteer_render:
+    description: Render HTML source or a UTF-8 HTML file into a PNG image. Provide exactly one of html or path. File paths refer to the caller's computer workspace, including remote machines. The document is loaded as HTML content, not a file URL; embed local assets or use absolute web URLs. Page scripts and network requests execute in the configured browser. When storage is available, returns image (a storage reference) and file_path (an absolute local path on the ChatLuna host), together with the rendered image; otherwise returns an inline image.
+    args:
+      html: HTML source, including any inline CSS and scripts. Mutually exclusive with path.
+      path: HTML file path, absolute or relative to the caller's computer workspace. Mutually exclusive with html.
+      selector: CSS selector of the element to capture. Omit to capture the full page.
+      width: Viewport width in CSS pixels (1–8192); defaults to the browser configuration.
+      height: Viewport height in CSS pixels (1–8192); defaults to the browser configuration.
+commands:
+  puppeteer.restart:
+    description: Restart the browser service
+    messages:
+      success: Browser service restarted.
+      failed: Browser restart failed. Check the runtime logs.

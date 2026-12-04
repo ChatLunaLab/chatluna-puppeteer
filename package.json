@@ -1,0 +1,108 @@
+{
+  "name": "chatluna-plugin-puppeteer",
+  "version": "0.1.0",
+  "description": "Puppeteer browser, HTML, SVG and Canvas services for ChatLuna, based on koishi-plugin-puppeteer-without-canvas",
+  "type": "module",
+  "license": "MIT",
+  "main": "lib/index.js",
+  "types": "lib/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "LICENSE"
+  ],
+  "keywords": [
+    "chatluna-plugin",
+    "puppeteer",
+    "browser",
+    "canvas"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ChatLunaLab/chatluna-puppeteer.git",
+    "directory": "."
+  },
+  "bugs": {
+    "url": "https://github.com/ChatLunaLab/chatluna-puppeteer/issues"
+  },
+  "homepage": "https://github.com/ChatLunaLab/chatluna-puppeteer#readme",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "build": "yarn yakumo build",
+    "yakumo": "OXC_TRANSFORM_ALL=typescript node --expose-internals --import @cordisjs/unyaml --import @oxc-node/core/register node_modules/yakumo/lib/cli.js",
+    "typecheck": "tsc --noEmit",
+    "lint": "oxlint src tests",
+    "lint:fix": "oxlint --fix src tests",
+    "format": "oxfmt",
+    "test": "node --import @cordisjs/unyaml --import @oxc-node/core/register --test tests/*.test.ts"
+  },
+  "dependencies": {
+    "@satorijs/element": "^3.2.0",
+    "puppeteer-core": "^26.0.0",
+    "puppeteer-finder": "^1.1.0",
+    "schemastery": "^3.18.0"
+  },
+  "peerDependencies": {
+    "chatluna": "^2.0.0-alpha.0",
+    "cordis": "^4.0.0-rc.12"
+  },
+  "devDependencies": {
+    "@chatluna/computer": "^2.0.0-alpha.0",
+    "@chatluna/message": "^2.0.0-alpha.0",
+    "@chatluna/storage-files": "^2.0.0-alpha.0",
+    "@chatluna/tool": "^2.0.0-alpha.0",
+    "@cordisjs/plugin-http": "^1.5.2",
+    "@cordisjs/plugin-timer": "^1.1.4",
+    "@cordisjs/unyaml": "3.0.0",
+    "@dingyi222666/yakumo-rolldown": "^1.0.1",
+    "@oxc-node/core": "1.0.1",
+    "@satorijs/core": "^4.6.1",
+    "@types/node": "^24.13.3",
+    "cordis": "^4.0.0-rc.12",
+    "koishi": "npm:@koishijs/core@^4.18.11",
+    "oxfmt": "^0.75.0",
+    "oxlint": "^1.90.0",
+    "rolldown": "^1.2.16",
+    "typescript": "^7.0.2",
+    "yakumo": "^3.2.1",
+    "yakumo-tsc": "^3.0.1"
+  },
+  "resolutions": {
+    "cordis": "4.0.0-rc.12",
+    "rolldown": "1.2.16",
+    "@oxc-node/core": "1.0.1",
+    "koishi": "patch:@koishijs/core@npm%3A4.18.11#../../.patchbay/@koishijs+core@4.18.11.patch",
+    "@satorijs/core": "patch:@satorijs/core@npm%3A4.6.1#../../.patchbay/@satorijs+core@4.6.1.patch",
+    "@cordisjs/plugin-http": "patch:@cordisjs/plugin-http@npm%3A1.5.2#../../.patchbay/@cordisjs+plugin-http@1.5.2.patch",
+    "@cordisjs/unyaml": "patch:@cordisjs/unyaml@npm%3A3.0.0#../../.patchbay/@cordisjs+unyaml@3.0.0.patch"
+  },
+  "cordis": {
+    "description": {
+      "zh": "基于 puppeteer-without-canvas 重构的浏览器服务，支持远程连接、HTML/SVG/Canvas 渲染、字体、重连与保活。",
+      "en": "Refactored from puppeteer-without-canvas: browser connections, HTML/SVG/Canvas rendering, fonts, reconnect and keep-alive."
+    },
+    "service": {
+      "implements": [
+        "puppeteer"
+      ],
+      "optional": [
+        "http",
+        "timer",
+        "satori",
+        "koishi",
+        "glyph",
+        "tools",
+        "computer",
+        "chatluna_storage"
+      ]
+    }
+  }
+}

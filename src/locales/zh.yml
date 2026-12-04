@@ -1,0 +1,49 @@
+_config:
+  $desc: 浏览器服务。
+  remote: 连接远程浏览器。
+  endpoint: 远程浏览器的 HTTP 或 WebSocket 端点。
+  headers: 远程连接请求头，可用于认证；不影响页面网络请求。
+  executablePath: Chrome/Chromium 可执行文件路径，留空或不可用时自动查找。
+  headless: 使用无头模式。
+  args: 浏览器启动参数。默认保留浏览器安全设置；容器确有需要时手动添加 --no-sandbox。
+  enablePuppeteer: 启用浏览器服务。
+  enableCanvas: 启用 Canvas 服务。
+  registerHtmlComponent: 注册 HTML 消息组件。
+  enableRestartCommand: 注册仅管理员可用的 puppeteer.restart 指令。
+  immediateClose: 最后一个页面和浏览器上下文释放后立即关闭连接；下次使用时重新启动。
+  enableReconnect: 浏览器断线后，在下一次调用时自动重连。
+  reconnectInterval: 连接重试间隔（毫秒）。
+  maxReconnectRetries: 每次启动或重连的最大尝试次数。
+  enableKeepAlive: 定时检查浏览器健康并恢复连接；立即关闭模式下不启用。
+  keepAliveInterval: 健康检查间隔（毫秒）。
+  defaultTimeout: 页面操作超时（毫秒），0 表示禁用超时。
+  defaultViewport:
+    $desc: 默认视口。
+    width: 宽度（像素）。
+    height: 高度（像素）。
+    deviceScaleFactor: 设备缩放倍率。
+  ignoreHTTPSErrors: 忽略 HTTPS 证书错误，默认关闭。
+  enableTempUserDataDir: 使用固定的本地用户数据目录。
+  TempUserDataDir: 固定用户数据目录路径；留空时使用系统临时目录中的 .chatluna-puppeteer-userDataDir。
+  enableFont: 使用 glyph 服务注入默认字体。
+  fontName: glyph 字体名称。
+  fontInjectMode: smart 仅在页面未指定字体时注入；force 强制覆盖页面字体。
+  render:
+    $desc: 默认渲染设置。
+    type: 图片格式。
+    quality: JPEG/WebP 图片质量（0–100），PNG 忽略此项。
+tools:
+  puppeteer_render:
+    description: 将 HTML 代码或 UTF-8 HTML 文件渲染为 PNG 图片，html 和 path 必须且只能提供一个。文件路径属于调用者的计算机工作区，支持远程机器。文件以 HTML 内容加载，而不是通过文件 URL 打开；本地资源请内嵌，网络资源请使用绝对地址。页面脚本和网络请求会在配置的浏览器中执行。storage 可用时同时返回 image（存储引用）、file_path（ChatLuna 所在主机上的本地绝对路径）和图片内容；否则返回内联图片。
+    args:
+      html: HTML 源码，可包含内联 CSS 和脚本，与 path 互斥。
+      path: HTML 文件路径，可以是调用者计算机工作区内的相对路径或绝对路径，与 html 互斥。
+      selector: 要截图的元素 CSS 选择器；省略时截取完整页面。
+      width: 视口宽度，单位为 CSS 像素（1–8192），默认使用浏览器配置。
+      height: 视口高度，单位为 CSS 像素（1–8192），默认使用浏览器配置。
+commands:
+  puppeteer.restart:
+    description: 重启浏览器服务
+    messages:
+      success: 浏览器服务已重启。
+      failed: 浏览器服务重启失败，请检查运行日志。
